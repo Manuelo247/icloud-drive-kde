@@ -1,0 +1,7 @@
+{
+    "KPlugin": {
+        "Description": "Mantener en este equipo / Liberar espacio en iCloud Drive",
+        "Name": "iCloud Drive",
+        "MimeTypes": ["application/octet-stream", "inode/directory"]
+    }
+}

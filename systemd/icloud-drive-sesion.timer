@@ -1,0 +1,10 @@
+[Unit]
+Description=Revisar la sesión de iCloud Drive cada 6 h
+
+[Timer]
+OnStartupSec=5min
+OnUnitActiveSec=6h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

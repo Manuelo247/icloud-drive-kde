@@ -1,0 +1,13 @@
+[Unit]
+Description=Estado de cada archivo de iCloud Drive para los iconos de Dolphin
+BindsTo=icloud-drive.service
+After=icloud-drive.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/Documents/icloud-drive/estado/icloud_estado.py
+Restart=on-failure
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=icloud-drive.service

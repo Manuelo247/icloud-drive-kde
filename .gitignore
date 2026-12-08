@@ -1,0 +1,4 @@
+terceros/
+dolphin/build/
+__pycache__/
+*.pyc

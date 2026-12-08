@@ -1,0 +1,6 @@
+[Unit]
+Description=Avisar si la sesión de iCloud Drive está por caducar o ya falló
+
+[Service]
+Type=oneshot
+ExecStart=%h/Documents/icloud-drive/sesion/icloud_sesion.sh

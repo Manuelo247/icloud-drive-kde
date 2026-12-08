@@ -1,0 +1,9 @@
+[Unit]
+Description=Recargar la lista de iCloud Drive cada 10 min
+
+[Timer]
+OnActiveSec=10min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target

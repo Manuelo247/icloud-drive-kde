@@ -1,0 +1,8 @@
+[Unit]
+Description=Recargar la lista de archivos de iCloud Drive (el conector no avisa de cambios)
+Requisition=icloud-drive.service
+After=icloud-drive.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/curl -sf --unix-socket %t/icloud-drive.sock -X POST "http://x/vfs/refresh?recursive=true"
