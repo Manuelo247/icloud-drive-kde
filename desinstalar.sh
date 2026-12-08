@@ -6,6 +6,7 @@
 #   BORRAR_CACHE=si ./desinstalar.sh además borra la caché local de archivos (ver abajo)
 #   BORRAR_ESTADO=si ./desinstalar.sh además borra el registro, la lista «Mantener descargado» y la
 #                                     fecha de la sesión
+#   FORZAR=si ./desinstalar.sh        sigue aunque haya archivos a medio subir (por defecto se niega)
 #
 # No toca nunca: tus archivos en iCloud, la conexión `icloud:` de rclone (se quita con
 # `rclone config delete icloud`) ni el archivo .Trash-<uid> que hay dentro de iCloud Drive.
@@ -43,8 +44,17 @@ quitar() {  # borra archivos o enlaces que existan
 [[ "$SECO" == si ]] && echo "Modo en seco: no se cambia nada."
 
 paso "Servicios"
+# no parar el montaje con archivos a medio subir
+SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/icloud-drive.sock"
+if [[ -S "$SOCK" && "${FORZAR:-no}" != si ]]; then
+  pendientes="$(curl -sf --unix-socket "$SOCK" -X POST http://x/vfs/queue 2>/dev/null \
+    | python3 -I -c 'import json,sys; print(len(json.load(sys.stdin).get("queue", [])))' 2>/dev/null || echo 0)"
+  if (( pendientes > 0 )); then
+    echo "Hay $pendientes archivo(s) subiéndose a iCloud. Espera a que terminen (o FORZAR=si)." >&2
+    exit 1
+  fi
+fi
 if systemctl --user show-environment >/dev/null 2>&1; then
-  # al parar el montaje, rclone termina antes las subidas pendientes (hasta 60 s)
   hacer systemctl --user disable --now icloud-drive-sesion.timer icloud-drive-refresco.timer \
         icloud-drive-estado.service icloud-drive.service 2>/dev/null || true
 else
