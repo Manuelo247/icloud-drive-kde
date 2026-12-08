@@ -24,7 +24,10 @@ from pathlib import Path
 
 HOME = Path.home()
 MONTAJE = HOME / "iCloud Drive"
-CACHE = HOME / ".cache/rclone-icloud/vfs/icloud"
+CACHE_RAIZ = Path(os.environ.get("XDG_CACHE_HOME") or HOME / ".cache") / "rclone-icloud"
+ESTADO_DIR = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "icloud-drive"
+CACHE = CACHE_RAIZ / "vfs/icloud"
+PAPELERA = f".Trash-{os.getuid()}"  # archivo vacío que impide que KDE guarde su papelera dentro de iCloud
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
 SOCKET = RUNTIME / "icloud-drive.sock"
 SALIDA = RUNTIME / "icloud-drive" / "estado.json"
@@ -95,7 +98,7 @@ def todos_los_archivos(forzar: bool = False) -> list[str]:
         for raiz, _dirs, nombres in os.walk(MONTAJE):
             for n in nombres:
                 rel = str((Path(raiz) / n).relative_to(MONTAJE))
-                if rel != ".Trash-1000":  # el archivo que bloquea la papelera de KDE
+                if rel != PAPELERA:
                     lista.append(rel)
         _lista, _lista_hora = lista, time.monotonic()
     return _lista
@@ -147,7 +150,7 @@ def escribir(datos: dict) -> None:
     os.replace(tmp, SALIDA)
 
 
-MANTENER = HOME / ".local/state/icloud-drive/mantener.txt"
+MANTENER = ESTADO_DIR / "mantener.txt"
 MANTENER_CADA = 600.0
 
 

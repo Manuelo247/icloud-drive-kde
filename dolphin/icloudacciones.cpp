@@ -75,7 +75,12 @@ public:
         auto make = [&](const QString &icon, const QString &text, const QString &verb) {
             auto *a = new QAction(QIcon::fromTheme(icon), text, parentWidget);
             connect(a, &QAction::triggered, this, [paths, verb]() {
-                QStringList args{QDir::homePath() + QStringLiteral("/Documents/icloud-drive/estado/icloud_accion.py"), verb};
+                // instalado por instalar.sh en $XDG_DATA_HOME/icloud-drive (~/.local/share/icloud-drive)
+                const QString accion = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+                                                              QStringLiteral("icloud-drive/estado/icloud_accion.py"));
+                if (accion.isEmpty())
+                    return;
+                QStringList args{accion, verb};
                 args << paths;
                 QProcess::startDetached(QStringLiteral("/usr/bin/python3"), args);
             });
@@ -102,7 +107,8 @@ private:
 
     static QStringList leerMarcados()
     {
-        QFile f(QDir::homePath() + QStringLiteral("/.local/state/icloud-drive/mantener.txt"));
+        const QString estado = qEnvironmentVariable("XDG_STATE_HOME", QDir::homePath() + QStringLiteral("/.local/state"));
+        QFile f(estado + QStringLiteral("/icloud-drive/mantener.txt"));
         if (!f.open(QIODevice::ReadOnly | QIODevice::Text))
             return {};
         QStringList out;

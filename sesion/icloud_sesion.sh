@@ -2,7 +2,7 @@
 # Avisa antes de que caduque la sesión de iCloud Drive (Apple la da por 30 días) o cuando ya falló.
 # Lo lanza un temporizador cada 6 h. Con --renovar abre una terminal para iniciar sesión de nuevo.
 set -u
-ESTADO="$HOME/.local/state/icloud-drive"
+ESTADO="${XDG_STATE_HOME:-$HOME/.local/state}/icloud-drive"
 DESDE="$ESTADO/sesion-desde"          # fecha (AAAA-MM-DD) del último inicio de sesión
 LOG="$ESTADO/rclone.log"
 AVISAR_DESDE_DIA=25

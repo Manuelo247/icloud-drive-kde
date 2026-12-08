@@ -4,7 +4,7 @@ BindsTo=icloud-drive.service
 After=icloud-drive.service
 
 [Service]
-ExecStart=/usr/bin/python3 -I %h/Documents/icloud-drive/estado/icloud_estado.py
+ExecStart=/usr/bin/python3 -I @DATOS@/estado/icloud_estado.py
 Restart=on-failure
 RestartSec=10
 Nice=10

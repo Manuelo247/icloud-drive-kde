@@ -3,7 +3,7 @@
 «Mantener descargado» (mantener) y «Eliminar descarga» (liberar).
 
 Garantía: NUNCA borra nada de iCloud ni toca el montaje para escribir. «Liberar» solo borra la copia
-local que guarda rclone en ~/.cache/rclone-icloud, y solo si el archivo no está abierto ni subiéndose.
+local que guarda rclone en su caché (~/.cache/rclone-icloud), y solo si el archivo no está abierto ni subiéndose.
 
 Uso: icloud_accion.py bajar|mantener|liberar <rutas dentro de ~/iCloud Drive>...
 """
@@ -15,12 +15,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from icloud_estado import CACHE, MONTAJE, rc  # noqa: E402
+from icloud_estado import CACHE, CACHE_RAIZ, ESTADO_DIR, MONTAJE, PAPELERA, rc  # noqa: E402
 
-HOME = Path.home()
-META = HOME / ".cache/rclone-icloud/vfsMeta/icloud"
-MANTENER = HOME / ".local/state/icloud-drive/mantener.txt"
-OCULTO = ".Trash-1000"  # archivo vacío que impide que KDE guarde su papelera dentro de iCloud
+META = CACHE_RAIZ / "vfsMeta/icloud"
+MANTENER = ESTADO_DIR / "mantener.txt"
+OCULTO = PAPELERA  # archivo vacío que impide que KDE guarde su papelera dentro de iCloud
 
 
 def avisar(titulo: str, texto: str, icono: str = "folder-cloud") -> None:
