@@ -106,4 +106,4 @@ Lo que se guarda en tu cuenta:
   solo se tomó la **idea** de que el complemento de emblemas lea un JSON que publica otro programa y
   responda desde memoria. El código de este repo está escrito desde cero; no contiene código suyo.
 
-Licencia de este proyecto: pendiente de decidir.
+Licencia de este proyecto: MIT (ver `LICENSE`).
