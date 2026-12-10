@@ -1,6 +1,6 @@
 [Unit]
 Description=Recargar la lista de archivos de iCloud Drive (el conector no avisa de cambios)
-Requisition=icloud-drive.service
+Requisite=icloud-drive.service
 After=icloud-drive.service
 
 [Service]
