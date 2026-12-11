@@ -29,7 +29,7 @@ Probado en Arch (CachyOS) con KDE Plasma 6 y Dolphin 26.08. Cómo instalarlo: [I
   subas desde el iPhone tarda hasta 10 min en aparecer.
 - **Aviso de sesión:** cada 6 h revisa la sesión con Apple. Avisa desde el día 25 (la sesión dura 30)
   o en cuanto el registro muestra que Apple la rechazó. El aviso trae un botón **Renovar ahora** que
-  abre una terminal para volver a iniciar sesión.
+  abre una ventana para volver a iniciar sesión (correo, contraseña y el código en cuadritos).
 - **Acceso en la barra lateral de Dolphin** («iCloud Drive»).
 - **Miniaturas** de archivos de hasta 20 MB (KDE por defecto no hace miniaturas en carpetas de red).
 
