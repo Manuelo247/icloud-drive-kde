@@ -87,5 +87,15 @@ if ! rclone lsd "$REMOTO:" --max-depth 1 >/dev/null 2>&1; then
   exit 1
 fi
 mkdir -p "$STATE" && date +%F >"$STATE/sesion-desde"
-systemctl --user try-restart icloud-drive.service || true   # en la primera conexión aún no está instalado
+# Deja todo en marcha (en una máquina recién instalada el montaje aún no corre). Si se conecta desde
+# el repo antes de instalar, no hay unidades: no se hace nada y el instalador lo arranca después.
+if systemctl --user cat icloud-drive.service >/dev/null 2>&1; then
+  systemctl --user restart icloud-drive.service   # toma la sesión nueva
+  systemctl --user start icloud-drive-refresco.timer
+  if systemctl --user is-enabled --quiet "$AVISOS"; then systemctl --user start "$AVISOS"; fi
+  # archivo vacío .Trash-<uid> en la raíz: impide que KDE cree su papelera DENTRO de iCloud
+  montaje="$HOME/iCloud Drive"
+  for _ in $(seq 20); do mountpoint -q "$montaje" && break; sleep 0.5; done
+  if mountpoint -q "$montaje" && [[ ! -e "$montaje/.Trash-$(id -u)" ]]; then : >"$montaje/.Trash-$(id -u)"; fi
+fi
 notify-send -a "$TITULO" -i icloud-drive "iCloud Drive conectado" "La sesión dura 30 días; te avisaremos antes."
