@@ -66,7 +66,9 @@ Probado en Arch (CachyOS) con KDE Plasma 6 y Dolphin 26.08. Cómo instalarlo: [I
 | Complemento de emblemas | Dolphin lo consulta por cada icono; responde desde memoria leyendo el JSON, nunca toca la red | `dolphin/icloudoverlay.cpp` |
 | Complemento de clic derecho | Muestra las tres opciones y llama al programa de acciones | `dolphin/icloudacciones.cpp` |
 | Programa de acciones | Bajar, mantener y liberar. Liberar borra solo dentro de la caché de rclone | `estado/icloud_accion.py` |
-| Iconos | Emblemas y acciones del menú, dibujos propios | `iconos/` |
+| Ventana de conexión | Pide correo, contraseña y el código de 6 cifras (en cuadritos) y se los da a rclone por su modo por pasos; casilla para encender o apagar el aviso de sesión. En el menú de aplicaciones como «Conectar iCloud Drive» | `sesion/icloud_conectar.sh`, `sesion/conectar.qml` |
+| Lanzador de la ventana | Abre `conectar.qml` con el icono de iCloud (el runtime `qml` de Qt pondría su logo) | `conectar/` |
+| Iconos | Emblemas y acciones del menú, y el icono de la app; dibujos propios | `iconos/` |
 
 Lo que se guarda en tu cuenta:
 

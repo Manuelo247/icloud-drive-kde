@@ -131,6 +131,18 @@ Para ver el aviso de sesión sin esperar: `~/.local/share/icloud-drive/sesion/ic
 Pulsa **Renovar ahora** en el aviso: se abre la misma ventana del paso 2. O ábrela tú:
 `~/.local/share/icloud-drive/sesion/icloud_conectar.sh`.
 
+También está en el menú de aplicaciones: **Conectar iCloud Drive**.
+
+La casilla **«Avisarme antes de que caduque la sesión»** de la ventana enciende o apaga ese aviso (se
+aplica al pulsar «Continuar»). Sin la ventana:
+
+```bash
+systemctl --user disable --now icloud-drive-sesion.timer   # apagar el aviso
+systemctl --user enable --now icloud-drive-sesion.timer    # encenderlo
+```
+
+Con el aviso apagado, cuando caduque la sesión la carpeta deja de subir y bajar sin decir nada.
+
 Si la ventana falla, en la terminal:
 
 ```bash
@@ -175,6 +187,7 @@ Para borrar además la conexión con Apple: `rclone config delete icloud`. El ar
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | No salen emblemas ni el menú | La sesión no tiene la ruta de los complementos | Cerrar sesión y volver a entrar; `echo $QT_PLUGIN_PATH` debe incluir `~/.local/lib/qt6/plugins` |
+| La ventana de conexión o su entrada del menú salen con «?» o con el logo de Qt | La barra de tareas no ha recargado los iconos, o falta el lanzador | Cerrar sesión y volver a entrar; si sigue, volver a correr `./instalar.sh` (compila el lanzador) |
 | No salen miniaturas | Tope de miniaturas de carpetas de red en 0 | `kreadconfig6 --file kdeglobals --group PreviewSettings --key MaximumRemoteSize` debe dar 20971520 |
 | «No hay papelera» al borrar | A propósito (ver README) | Mayús+Supr; se recupera 30 días desde icloud.com |
 | La carpeta aparece vacía | Montaje caído o sesión caducada | `systemctl --user status icloud-drive` y el final de `rclone.log`; renovar (paso 5) |
