@@ -1,0 +1,7 @@
+[Desktop Entry]
+# Solo para que KDE ponga el icono a la ventana de conexión (el lanzador se presenta con este nombre).
+Type=Application
+Name=Conectar iCloud Drive
+Icon=icloud-drive
+Exec=@DATOS@/sesion/icloud_conectar.sh
+NoDisplay=true

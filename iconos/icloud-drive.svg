@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3ff"/>
+      <stop offset="1" stop-color="#1f6fe5"/>
+    </linearGradient>
+    <linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- la misma nube que los emblemas (iconos/emblem-icloud-*.svg), a 4× -->
+  <path d="M17.6 46.4A11.2 11.2 0 0 1 16.4 24.2 16 16 0 0 1 46.4 21.2 12.6 12.6 0 0 1 47.2 46.4Z"
+        fill="#0b3d91" fill-opacity=".25" transform="translate(0 1.5)"/>
+  <path d="M17.6 46.4A11.2 11.2 0 0 1 16.4 24.2 16 16 0 0 1 46.4 21.2 12.6 12.6 0 0 1 47.2 46.4Z"
+        fill="url(#cielo)"/>
+  <path d="M17.6 46.4A11.2 11.2 0 0 1 16.4 24.2 16 16 0 0 1 46.4 21.2 12.6 12.6 0 0 1 47.2 46.4Z"
+        fill="url(#brillo)" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+</svg>

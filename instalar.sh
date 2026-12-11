@@ -69,7 +69,7 @@ paso "Comprobar dependencias"
 faltan=()
 declare -A PAQUETE=(
   [rclone]=rclone [fusermount3]=fuse3 [curl]=curl [python3]=python [notify-send]=libnotify
-  [fuser]=psmisc [konsole]=konsole [kreadconfig6]=kconfig [kwriteconfig6]=kconfig
+  [fuser]=psmisc [kdialog]=kdialog [qml6]=qt6-declarative [kreadconfig6]=kconfig [kwriteconfig6]=kconfig
   [cmake]=cmake [make]=make [g++]=gcc [systemctl]=systemd [mountpoint]=util-linux
 )
 for prog in "${!PAQUETE[@]}"; do
@@ -100,11 +100,24 @@ paso "Programas de estado, acciones y sesión en $DATOS"
 for f in icloud_estado.py icloud_accion.py; do
   poner 755 "$DATOS/estado/$f" <"$REPO/estado/$f"
 done
-poner 755 "$DATOS/sesion/icloud_sesion.sh" <"$REPO/sesion/icloud_sesion.sh"
+for f in icloud_sesion.sh icloud_conectar.sh; do
+  poner 755 "$DATOS/sesion/$f" <"$REPO/sesion/$f"
+done
+poner 644 "$DATOS/sesion/conectar.qml" <"$REPO/sesion/conectar.qml"
+# el lanzador de la ventana (le pone el icono) y su .desktop, que es de donde KDE saca ese icono
+hacer cmake -S "$REPO/conectar" -B "$CONSTRUIR/conectar" -DCMAKE_BUILD_TYPE=Release -DDESTINO="$DATOS/sesion" --log-level=WARNING
+hacer cmake --build "$CONSTRUIR/conectar" -j"$(nproc)"
+hacer cmake --install "$CONSTRUIR/conectar"
+sed "s#@DATOS@#$DATOS#g" "$REPO/sesion/icloud-drive-conectar.desktop" | poner 644 "$DATA/applications/icloud-drive-conectar.desktop"
 
 paso "Iconos en $ICONOS"
 for f in "$REPO"/iconos/emblem-*.svg; do poner 644 "$ICONOS/emblems/$(basename "$f")" <"$f"; done
-for f in "$REPO"/iconos/icloud-*.svg; do poner 644 "$ICONOS/actions/$(basename "$f")" <"$f"; done
+for f in "$REPO"/iconos/icloud-{descargar-ahora,eliminar-descarga,mantener-descargado}.svg; do
+  poner 644 "$ICONOS/actions/$(basename "$f")" <"$f"
+done
+poner 644 "$ICONOS/apps/icloud-drive.svg" <"$REPO/iconos/icloud-drive.svg"
+# la barra de tareas guarda «no existe» para un icono que pidió antes de instalarlo: que recargue
+hacer dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 || true
 
 paso "Unidades de systemd en $UNIDADES"
 for u in "${UNIDADES_LISTA[@]}"; do
@@ -159,7 +172,7 @@ else
       : >"$papelera" && nota "creado $papelera (bloquea la papelera de KDE en iCloud)"
     fi
   else
-    nota "Todavía no existe la conexión «icloud:» de rclone. Créala (ver INSTALAR.md, paso 2) y luego:"
+    nota "Todavía no existe la conexión «icloud:» de rclone. Créala con la ventana: $REPO/sesion/icloud_conectar.sh — o ver INSTALAR.md, paso 2 — y luego:"
     nota "  systemctl --user start icloud-drive.service icloud-drive-refresco.timer icloud-drive-sesion.timer"
   fi
 fi

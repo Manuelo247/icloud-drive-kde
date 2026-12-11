@@ -71,6 +71,7 @@ paso "Complementos de Dolphin, iconos y ruta de complementos"
 quitar "$PLUGINS/kf6/overlayicon/icloudoverlay.so" "$PLUGINS/kf6/kfileitemaction/icloudacciones.so"
 quitar "$ICONOS"/emblems/emblem-icloud-{nube,subiendo}.svg
 quitar "$ICONOS"/actions/icloud-{descargar-ahora,eliminar-descarga,mantener-descargado}.svg
+quitar "$ICONOS"/apps/icloud-drive.svg "$DATA/applications/icloud-drive-conectar.desktop"
 quitar "$ENTORNO"
 
 paso "Miniaturas en carpetas de red"

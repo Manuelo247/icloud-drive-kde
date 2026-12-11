@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(icloud_drive_conectar LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(Qt6 REQUIRED COMPONENTS Gui Qml)
+add_executable(icloud-drive-conectar main.cpp)
+target_link_libraries(icloud-drive-conectar PRIVATE Qt6::Gui Qt6::Qml)
+install(TARGETS icloud-drive-conectar DESTINATION "${DESTINO}")

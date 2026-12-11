@@ -15,7 +15,7 @@ en el [README](README.md).
 
 ```bash
 sudo pacman -S --needed cmake make gcc qt6-base kio kcoreaddons kconfig \
-    rclone fuse3 python curl libnotify psmisc konsole dolphin
+    rclone fuse3 python curl libnotify psmisc kdialog qt6-declarative kirigami dolphin
 ```
 
 | Paquete | Para qué | Probado con |
@@ -29,19 +29,27 @@ sudo pacman -S --needed cmake make gcc qt6-base kio kcoreaddons kconfig \
 | `curl` | pedir a rclone que recargue la lista | 8.23 |
 | `libnotify` | `notify-send`: avisos de escritorio | 0.8.9 |
 | `psmisc` | `fuser`: saber si un archivo está abierto antes de liberarlo | 23.7 |
-| `konsole` | la terminal que abre el botón «Renovar ahora» | 26.08 |
+| `qt6-declarative`, `kirigami` | la ventana para conectar con Apple (correo, contraseña y código) | 6.12.1 · 6.32.0 |
+| `kdialog` | ventanas de error y alguna pregunta inesperada de Apple | 26.08.3 |
 | `dolphin` | el explorador de archivos donde se ven emblemas y menú | 26.08.3 |
 
 `extra-cmake-modules` **no** hace falta. `systemd` y `util-linux` ya vienen con cualquier Arch.
 
 ## 2. Crear la conexión con iCloud en rclone (lo haces tú, una vez)
 
-La contraseña y el código se escriben **solo en esta terminal**: el proyecto no los pide ni los
-guarda en ningún archivo suyo.
+Desde la carpeta del repo:
 
 ```bash
-rclone config
+./sesion/icloud_conectar.sh
 ```
+
+Se abre una ventana: escribe tu correo de Apple y tu contraseña **normal** (no una de app), y después
+el **código de 6 cifras** que aparece en el iPhone, en los cuadritos. Al terminar sale el aviso
+«iCloud Drive conectado». La contraseña no se guarda en ningún archivo de este proyecto (rclone la
+guarda en su configuración, ver abajo). Para ver la ventana sin conectar nada:
+`SIMULAR=si ./sesion/icloud_conectar.sh`.
+
+**Si la ventana falla**, hazlo en la terminal con `rclone config`:
 
 1. `n` (nueva conexión) y como nombre exactamente **`icloud`**.
 2. Tipo de almacenamiento: **`iclouddrive`** (iCloud Drive and Photos).
@@ -73,7 +81,8 @@ El instalador:
 
 1. comprueba los programas del paso 1 y la versión de rclone;
 2. compila los dos complementos de Dolphin (en `~/.cache/icloud-drive-build`) y los instala en
-   `~/.local/lib/qt6/plugins/kf6/`;
+   `~/.local/lib/qt6/plugins/kf6/`; compila también el lanzador de la ventana de conexión, que le
+   pone el icono de iCloud;
 3. copia los programas a `~/.local/share/icloud-drive/` y los iconos a `~/.local/share/icons/hicolor/`;
 4. escribe las unidades de systemd en `~/.config/systemd/user/` y la ruta de los complementos en
    `~/.config/environment.d/icloud-drive.conf`;
@@ -119,7 +128,10 @@ Para ver el aviso de sesión sin esperar: `~/.local/share/icloud-drive/sesion/ic
 
 ## 5. Renovar la sesión (cada 30 días)
 
-Pulsa **Renovar ahora** en el aviso, o a mano:
+Pulsa **Renovar ahora** en el aviso: se abre la misma ventana del paso 2. O ábrela tú:
+`~/.local/share/icloud-drive/sesion/icloud_conectar.sh`.
+
+Si la ventana falla, en la terminal:
 
 ```bash
 rclone config reconnect icloud:
