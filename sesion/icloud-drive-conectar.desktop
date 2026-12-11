@@ -1,7 +1,8 @@
 [Desktop Entry]
-# Solo para que KDE ponga el icono a la ventana de conexión (el lanzador se presenta con este nombre).
+# Entrada del menú; además KDE saca de aquí el icono de la ventana (el lanzador se presenta con este nombre).
 Type=Application
 Name=Conectar iCloud Drive
+Comment=Iniciar o renovar la sesión de iCloud Drive
 Icon=icloud-drive
 Exec=@DATOS@/sesion/icloud_conectar.sh
-NoDisplay=true
+Categories=Network;FileTransfer;
