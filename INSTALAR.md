@@ -35,39 +35,7 @@ sudo pacman -S --needed cmake make gcc qt6-base kio kcoreaddons kconfig \
 
 `extra-cmake-modules` **no** hace falta. `systemd` y `util-linux` ya vienen con cualquier Arch.
 
-## 2. Crear la conexión con iCloud en rclone (lo haces tú, una vez)
-
-Desde la carpeta del repo:
-
-```bash
-./sesion/icloud_conectar.sh
-```
-
-Se abre una ventana: escribe tu correo de Apple y tu contraseña **normal** (no una de app), y después
-el **código de 6 cifras** que aparece en el iPhone, en los cuadritos. Al terminar sale el aviso
-«iCloud Drive conectado». La contraseña no se guarda en ningún archivo de este proyecto (rclone la
-guarda en su configuración, ver abajo). Para ver la ventana sin conectar nada:
-`SIMULAR=si ./sesion/icloud_conectar.sh`.
-
-**Si la ventana falla**, hazlo en la terminal con `rclone config`:
-
-1. `n` (nueva conexión) y como nombre exactamente **`icloud`**.
-2. Tipo de almacenamiento: **`iclouddrive`** (iCloud Drive and Photos).
-3. `apple_id`: tu correo de Apple. `password`: tu contraseña **normal** (no una de app).
-4. Deja lo demás como viene (servicio `drive`) y confirma.
-5. Te pedirá el **código de 6 cifras** que aparece en el iPhone.
-
-Compruébalo:
-
-```bash
-rclone lsd icloud:
-```
-
-Debe listar tus carpetas de iCloud Drive. La conexión queda en `~/.config/rclone/rclone.conf`, que
-contiene la sesión con Apple y la contraseña ofuscada (no cifrada): no lo compartas ni lo subas a
-ningún repositorio.
-
-## 3. Instalar
+## 2. Instalar
 
 Abre **Dolphin una vez** antes (crea el archivo de la barra lateral donde va la entrada «iCloud Drive»).
 Luego, desde la carpeta del repo:
@@ -88,21 +56,55 @@ El instalador:
    `~/.config/environment.d/icloud-drive.conf`;
 5. pone el tope de miniaturas en `kdeglobals` (solo si no tenías un valor propio);
 6. añade «iCloud Drive» a la barra de Dolphin (con copia `user-places.xbel.bak` la primera vez);
-7. activa los servicios y, si ya existe la conexión `icloud`, monta iCloud Drive;
-8. crea dentro de iCloud Drive el archivo vacío `.Trash-<tu uid>` que impide que KDE meta su papelera
+7. activa los servicios y, si ya existe la conexión `icloud` (por ejemplo al reinstalar), monta
+   iCloud Drive;
+8. en ese caso, crea dentro de iCloud Drive el archivo vacío `.Trash-<tu uid>` que impide que KDE meta su papelera
    ahí.
 
 Se puede volver a correr cuando quieras (por ejemplo tras actualizar el repo): lo que ya está igual no
 se toca. Respeta `XDG_DATA_HOME`, `XDG_CONFIG_HOME`, `XDG_STATE_HOME` y `XDG_CACHE_HOME` si los usas.
 
-**Después: cierra sesión y vuelve a entrar.** Dolphin solo ve los complementos nuevos en una sesión
-nueva.
+**Cierra sesión y vuelve a entrar** (antes o después del paso 3, da igual). Solo lo necesitan las
+nubes y el clic derecho de Dolphin: Dolphin solo ve los complementos nuevos en una sesión nueva.
 
 Si tienes activo el buscador de archivos de KDE (Baloo), excluye la carpeta para que no la baje entera:
 
 ```bash
 balooctl6 config add excludeFolders "$HOME/iCloud Drive"
 ```
+
+## 3. Conectar con iCloud (lo haces tú, una vez)
+
+Abre **Conectar iCloud Drive** desde el menú de aplicaciones, o desde la terminal:
+
+```bash
+~/.local/share/icloud-drive/sesion/icloud_conectar.sh
+```
+
+Se abre una ventana: escribe tu correo de Apple y tu contraseña **normal** (no una de app), y después
+el **código de 6 cifras** que aparece en el iPhone, en los cuadritos. Al terminar sale el aviso
+«iCloud Drive conectado» y la carpeta `~/iCloud Drive` ya está montada. La contraseña no se guarda en ningún archivo de este proyecto (rclone la
+guarda en su configuración, ver abajo). Para ver la ventana sin conectar nada:
+`SIMULAR=si ~/.local/share/icloud-drive/sesion/icloud_conectar.sh`.
+
+**Si la ventana falla**, hazlo en la terminal con `rclone config`:
+
+1. `n` (nueva conexión) y como nombre exactamente **`icloud`**.
+2. Tipo de almacenamiento: **`iclouddrive`** (iCloud Drive and Photos).
+3. `apple_id`: tu correo de Apple. `password`: tu contraseña **normal** (no una de app).
+4. Deja lo demás como viene (servicio `drive`) y confirma.
+5. Te pedirá el **código de 6 cifras** que aparece en el iPhone.
+
+Compruébalo:
+
+```bash
+rclone lsd icloud:
+```
+
+Debe listar tus carpetas de iCloud Drive. Si lo hiciste por la terminal, vuelve a correr
+`./instalar.sh`: ahora sí monta la carpeta. La conexión queda en `~/.config/rclone/rclone.conf`, que
+contiene la sesión con Apple y la contraseña ofuscada (no cifrada): no lo compartas ni lo subas a
+ningún repositorio.
 
 ## 4. Comprobar que funciona
 
@@ -128,7 +130,7 @@ Para ver el aviso de sesión sin esperar: `~/.local/share/icloud-drive/sesion/ic
 
 ## 5. Renovar la sesión (cada 30 días)
 
-Pulsa **Renovar ahora** en el aviso: se abre la misma ventana del paso 2. O ábrela tú:
+Pulsa **Renovar ahora** en el aviso: se abre la misma ventana del paso 3. O ábrela tú:
 `~/.local/share/icloud-drive/sesion/icloud_conectar.sh`.
 
 También está en el menú de aplicaciones: **Conectar iCloud Drive**.

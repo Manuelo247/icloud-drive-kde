@@ -172,8 +172,8 @@ else
       : >"$papelera" && nota "creado $papelera (bloquea la papelera de KDE en iCloud)"
     fi
   else
-    nota "Todavía no existe la conexión «icloud:» de rclone. Créala con la ventana: $REPO/sesion/icloud_conectar.sh — o ver INSTALAR.md, paso 2 — y luego:"
-    nota "  systemctl --user start icloud-drive.service icloud-drive-refresco.timer icloud-drive-sesion.timer"
+    nota "Falta conectar con Apple: abre «Conectar iCloud Drive» en el menú de aplicaciones"
+    nota "  (o $DATOS/sesion/icloud_conectar.sh). Al terminar, monta la carpeta solo."
   fi
 fi
 
