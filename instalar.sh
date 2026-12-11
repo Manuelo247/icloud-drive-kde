@@ -75,10 +75,26 @@ declare -A PAQUETE=(
 for prog in "${!PAQUETE[@]}"; do
   command -v "$prog" >/dev/null 2>&1 || faltan+=("${PAQUETE[$prog]}")
 done
+# En Arch se pregunta a pacman por la lista entera de INSTALAR.md (incluye bibliotecas, como kirigami,
+# que no tienen un programa que buscar) y se ofrece instalar lo que falte.
+PAQUETES=(cmake make gcc qt6-base kio kcoreaddons kconfig rclone fuse3 python curl libnotify psmisc
+          kdialog qt6-declarative kirigami dolphin)
+if command -v pacman >/dev/null 2>&1; then
+  mapfile -t faltan < <(pacman -T "${PAQUETES[@]}" || true)
+fi
 if ((${#faltan[@]})); then
   mapfile -t faltan < <(printf '%s\n' "${faltan[@]}" | sort -u)
-  echo "Faltan programas. En Arch: sudo pacman -S --needed ${faltan[*]}" >&2
-  [[ "$SECO" == si ]] || exit 1
+  if [[ "$SECO" == si ]]; then
+    nota "[seco] sudo pacman -S --needed ${faltan[*]}"
+  elif command -v pacman >/dev/null 2>&1 && [[ -t 0 ]]; then
+    echo "Faltan paquetes: ${faltan[*]}"
+    read -rp "¿Instalarlos ahora con sudo pacman? [S/n] " r
+    [[ "${r,,}" == n* ]] && { echo "Instálalos y vuelve a correr ./instalar.sh" >&2; exit 1; }
+    sudo pacman -S --needed "${faltan[@]}"
+  else
+    echo "Faltan programas. En Arch: sudo pacman -S --needed ${faltan[*]}" >&2
+    exit 1
+  fi
 fi
 if command -v rclone >/dev/null 2>&1; then
   v="$(rclone version --config /dev/null 2>/dev/null | sed -n '1s/^rclone v\([0-9.]*\).*/\1/p')"

@@ -13,6 +13,9 @@ en el [README](README.md).
 
 ## 1. Paquetes
 
+Puedes saltarte este paso: el instalador (paso 2) mira qué falta y te ofrece instalarlo con
+`sudo pacman` (te pedirá tu contraseña). Si prefieres hacerlo antes, a mano:
+
 ```bash
 sudo pacman -S --needed cmake make gcc qt6-base kio kcoreaddons kconfig \
     rclone fuse3 python curl libnotify psmisc kdialog qt6-declarative kirigami dolphin
