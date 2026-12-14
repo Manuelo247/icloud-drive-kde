@@ -1,6 +1,8 @@
 [Unit]
 Description=iCloud Drive montado en ~/iCloud Drive (rclone, archivos bajo demanda)
 After=network-online.target graphical-session.target
+# Solo con la sesión de escritorio: monta al entrar y desmonta al cerrar sesión (no con un ssh)
+PartOf=graphical-session.target
 Wants=network-online.target
 
 [Service]
@@ -25,4 +27,4 @@ RestartSec=20
 TimeoutStopSec=60
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target

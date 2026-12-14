@@ -174,10 +174,10 @@ paso "Servicios"
 if ! systemctl --user show-environment >/dev/null 2>&1; then
   nota "No hay sesión de systemd de usuario aquí: no se activa nada."
   nota "En tu sesión normal: systemctl --user daemon-reload"
-  nota "  systemctl --user enable icloud-drive.service icloud-drive-estado.service icloud-drive-refresco.timer icloud-drive-sesion.timer"
+  nota "  systemctl --user reenable icloud-drive.service icloud-drive-estado.service icloud-drive-refresco.timer icloud-drive-sesion.timer"
 else
   hacer systemctl --user daemon-reload
-  hacer systemctl --user enable icloud-drive.service icloud-drive-estado.service \
+  hacer systemctl --user reenable icloud-drive.service icloud-drive-estado.service \
         icloud-drive-refresco.timer icloud-drive-sesion.timer
   if rclone listremotes 2>/dev/null | grep -qx 'icloud:'; then
     hacer systemctl --user start icloud-drive.service
