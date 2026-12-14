@@ -1,14 +1,17 @@
 [Unit]
 Description=iCloud Drive montado en ~/iCloud Drive (rclone, archivos bajo demanda)
 After=network-online.target graphical-session.target
-# Solo con la sesión de escritorio: monta al entrar y desmonta al cerrar sesión (no con un ssh)
-PartOf=graphical-session.target
+# @PARTE_DE@ lo pone instalar.sh: vacío, o graphical-session.target con SOLO_ESCRITORIO=si
+# (entonces monta al entrar al escritorio y desmonta al cerrar sesión; un ssh no lo monta)
+PartOf=@PARTE_DE@
 Wants=network-online.target
 
 [Service]
 Type=notify
 ExecStartPre=-/usr/bin/fusermount3 -uz "%h/iCloud Drive"
 ExecStartPre=/usr/bin/mkdir -p "%h/iCloud Drive" %S/icloud-drive
+# desmontada, la carpeta es de solo lectura: lo que se escriba ahí falla en vez de quedarse oculto sin subir
+ExecStartPre=/usr/bin/chmod 555 "%h/iCloud Drive"
 ExecStart=/usr/bin/rclone mount icloud: "%h/iCloud Drive" \
   --volname "iCloud Drive" \
   --cache-dir %C/rclone-icloud \
@@ -27,4 +30,4 @@ RestartSec=20
 TimeoutStopSec=60
 
 [Install]
-WantedBy=graphical-session.target
+WantedBy=@ARRANQUE@

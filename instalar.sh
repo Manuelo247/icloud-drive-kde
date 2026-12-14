@@ -10,6 +10,10 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 SECO="${SECO:-no}"
+# SOLO_ESCRITORIO=si: iCloud Drive se monta solo con la sesión de escritorio (no al entrar por ssh) y se
+# desmonta al cerrarla. Sin la variable se mantiene lo elegido la vez anterior; por defecto, no.
+SOLO_ESCRITORIO_ANTES="$( [[ -f "${XDG_DATA_HOME:-$HOME/.local/share}/icloud-drive/solo-escritorio" ]] && echo si || echo no)"
+SOLO_ESCRITORIO="${SOLO_ESCRITORIO:-$SOLO_ESCRITORIO_ANTES}"
 
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -136,8 +140,18 @@ poner 644 "$ICONOS/apps/icloud-drive.svg" <"$REPO/iconos/icloud-drive.svg"
 hacer dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0 || true
 
 paso "Unidades de systemd en $UNIDADES"
+if [[ "$SOLO_ESCRITORIO" == si ]]; then
+  PARTE_DE=graphical-session.target; ARRANQUE=graphical-session.target
+  nota "modo: solo con la sesión de escritorio"
+  [[ "$SECO" == si ]] || { mkdir -p "$DATOS"; : >"$DATOS/solo-escritorio"; }
+else
+  PARTE_DE=""; ARRANQUE=default.target
+  nota "modo: al entrar a la cuenta de cualquier forma (SOLO_ESCRITORIO=si para cambiarlo)"
+  [[ "$SECO" == si ]] || rm -f "$DATOS/solo-escritorio"
+fi
 for u in "${UNIDADES_LISTA[@]}"; do
-  sed "s#@DATOS@#$DATOS#g" "$REPO/systemd/$u" | poner 644 "$UNIDADES/$u"
+  sed -e "s#@DATOS@#$DATOS#g" -e "s#@PARTE_DE@#$PARTE_DE#g" -e "s#@ARRANQUE@#$ARRANQUE#g" "$REPO/systemd/$u" \
+    | poner 644 "$UNIDADES/$u"
 done
 
 paso "Ruta de los complementos para la sesión gráfica ($ENTORNO)"
