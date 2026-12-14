@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Acciones del clic derecho en iCloud Drive, como el Finder: «Descargar ahora» (bajar),
-«Mantener descargado» (mantener) y «Eliminar descarga» (liberar).
+«Mantener descargado» (mantener), «Eliminar descarga» (liberar) y «Actualizar desde iCloud»
+(actualizar: vuelve a pedir la lista a iCloud sin esperar la recarga de cada 10 min).
 
 Garantía: NUNCA borra nada de iCloud ni toca el montaje para escribir. «Liberar» solo borra la copia
 local que guarda rclone en su caché (~/.cache/rclone-icloud), y solo si el archivo no está abierto ni subiéndose.
 
-Uso: icloud_accion.py bajar|mantener|liberar <rutas dentro de ~/iCloud Drive>...
+Uso: icloud_accion.py bajar|mantener|liberar|actualizar <rutas dentro de ~/iCloud Drive>...
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from icloud_estado import CACHE, CACHE_RAIZ, ESTADO_DIR, MONTAJE, PAPELERA, rc  # noqa: E402
@@ -123,14 +125,37 @@ def liberar(rels: list[str]) -> None:
     avisar("Descarga eliminada", texto, "icloud-eliminar-descarga")
 
 
+def carpeta_de(rel: str) -> str:
+    """La carpeta a recargar: la misma si es carpeta, la que lo contiene si es archivo ("" = la raíz)."""
+    if not rel or (MONTAJE / rel).is_dir():
+        return rel
+    padre = str(Path(rel).parent)
+    return "" if padre == "." else padre
+
+
+def actualizar(rels: list[str]) -> None:
+    fallos = 0
+    for c in sorted({carpeta_de(r) for r in rels}):
+        metodo = "vfs/refresh?recursive=true" + (f"&dir={quote(c)}" if c else "")
+        r = rc(metodo, espera=300)  # recargar todo iCloud tarda ~10 s; {"result": {"<carpeta>": "OK" | "<error>"}}
+        if not r or any(v != "OK" for v in r.get("result", {}).values()):
+            fallos += 1
+    if fallos:
+        avisar("No se pudo actualizar", "¿Está montado iCloud Drive? Revisa la conexión.", "emblem-error")
+    else:
+        avisar("iCloud Drive actualizado", "La lista ya muestra lo último de iCloud.", "view-refresh")
+
+
 def main() -> None:
-    if len(sys.argv) < 3 or sys.argv[1] not in ("bajar", "mantener", "liberar"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("bajar", "mantener", "liberar", "actualizar"):
         sys.exit(__doc__)
     rels = [r for r in (relativa(p) for p in sys.argv[2:]) if r is not None]
     if not rels:
         avisar("Nada que hacer", "Esa acción solo sirve dentro de iCloud Drive.", "emblem-error")
         return
-    if sys.argv[1] == "liberar":
+    if sys.argv[1] == "actualizar":
+        actualizar(rels)
+    elif sys.argv[1] == "liberar":
         liberar(rels)
     else:
         mantener(rels, fijar=sys.argv[1] == "mantener")

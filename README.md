@@ -25,8 +25,10 @@ Probado en Arch (CachyOS) con KDE Plasma 6 y Dolphin 26.08. Cómo instalarlo: [I
     suelta, se vuelve a bajar solo (se revisa cada 10 min);
   - **Eliminar descarga**: borra **solo la copia local**. El archivo sigue en iCloud. No se toca si
     está abierto o subiéndose.
+  - **Actualizar desde iCloud**: vuelve a pedir a iCloud la lista de esa carpeta (o de la que contiene
+    el archivo) sin esperar la recarga automática.
 - **Recarga la lista de archivos cada 10 minutos**, porque iCloud no avisa de los cambios: algo que
-  subas desde el iPhone tarda hasta 10 min en aparecer.
+  subas desde el iPhone tarda hasta 10 min en aparecer (o al momento con «Actualizar desde iCloud»).
 - **Aviso de sesión:** cada 6 h revisa la sesión con Apple. Avisa desde el día 25 (la sesión dura 30)
   o en cuanto el registro muestra que Apple la rechazó. El aviso trae un botón **Renovar ahora** que
   abre una ventana para volver a iniciar sesión (correo, contraseña y el código en cuadritos).
@@ -64,7 +66,7 @@ Probado en Arch (CachyOS) con KDE Plasma 6 y Dolphin 26.08. Cómo instalarlo: [I
 | Temporizador `icloud-drive-refresco` | Pide a rclone que recargue la lista cada 10 min | `systemd/icloud-drive-refresco.*` |
 | Temporizador `icloud-drive-sesion` | Lanza el aviso de sesión cada 6 h | `sesion/icloud_sesion.sh`, `systemd/icloud-drive-sesion.*` |
 | Complemento de emblemas | Dolphin lo consulta por cada icono; responde desde memoria leyendo el JSON, nunca toca la red | `dolphin/icloudoverlay.cpp` |
-| Complemento de clic derecho | Muestra las tres opciones y llama al programa de acciones | `dolphin/icloudacciones.cpp` |
+| Complemento de clic derecho | Muestra las cuatro opciones y llama al programa de acciones | `dolphin/icloudacciones.cpp` |
 | Programa de acciones | Bajar, mantener y liberar. Liberar borra solo dentro de la caché de rclone | `estado/icloud_accion.py` |
 | Ventana de conexión | Pide correo, contraseña y el código de 6 cifras (en cuadritos) y se los da a rclone por su modo por pasos; casilla para encender o apagar el aviso de sesión. En el menú de aplicaciones como «Conectar iCloud Drive» | `sesion/icloud_conectar.sh`, `sesion/conectar.qml` |
 | Lanzador de la ventana | Abre `conectar.qml` con el icono de iCloud (el runtime `qml` de Qt pondría su logo) | `conectar/` |

@@ -130,7 +130,8 @@ En Dolphin, dentro de «iCloud Drive»:
 
 - los archivos que no has abierto llevan una nube con flecha hacia abajo arriba a la derecha;
 - al abrir uno, la nube desaparece en unos segundos;
-- el clic derecho muestra «Descargar ahora», «Mantener descargado» o «Eliminar descarga»;
+- el clic derecho muestra «Descargar ahora», «Mantener descargado» o «Eliminar descarga», y siempre
+  «Actualizar desde iCloud»;
 - fuera de iCloud Drive esas opciones no aparecen.
 
 El registro de rclone está en `~/.local/state/icloud-drive/rclone.log`.
@@ -203,4 +204,4 @@ Para borrar además la conexión con Apple: `rclone config delete icloud`. El ar
 | No salen miniaturas | Tope de miniaturas de carpetas de red en 0 | `kreadconfig6 --file kdeglobals --group PreviewSettings --key MaximumRemoteSize` debe dar 20971520 |
 | «No hay papelera» al borrar | A propósito (ver README) | Mayús+Supr; se recupera 30 días desde icloud.com |
 | La carpeta aparece vacía | Montaje caído o sesión caducada | `systemctl --user status icloud-drive` y el final de `rclone.log`; renovar (paso 5) |
-| Algo subido desde el iPhone no aparece | La lista se recarga cada 10 min | Esperar, o `systemctl --user start icloud-drive-refresco` |
+| Algo subido desde el iPhone no aparece | La lista se recarga cada 10 min | Clic derecho → «Actualizar desde iCloud», y F5 en Dolphin |

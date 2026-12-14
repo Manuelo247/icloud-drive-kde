@@ -35,19 +35,19 @@ INTERVALO = float(os.environ.get("ICLOUD_ESTADO_INTERVALO", "3"))
 
 
 class _UnixHTTP(http.client.HTTPConnection):
-    def __init__(self, ruta: Path):
-        super().__init__("localhost", timeout=5)
+    def __init__(self, ruta: Path, espera: float):
+        super().__init__("localhost", timeout=espera)
         self._ruta = str(ruta)
 
     def connect(self):
         self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        self.sock.settimeout(5)
+        self.sock.settimeout(self.timeout)
         self.sock.connect(self._ruta)
 
 
-def rc(metodo: str) -> dict | None:
+def rc(metodo: str, espera: float = 5) -> dict | None:
     try:
-        c = _UnixHTTP(SOCKET)
+        c = _UnixHTTP(SOCKET, espera)
         c.request("POST", "/" + metodo)
         r = c.getresponse()
         cuerpo = r.read()

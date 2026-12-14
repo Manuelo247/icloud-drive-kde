@@ -93,6 +93,7 @@ public:
             out << make(QStringLiteral("icloud-mantener-descargado"), QStringLiteral("Mantener descargado"), QStringLiteral("mantener"));
         if (algoBajado)
             out << make(QStringLiteral("icloud-eliminar-descarga"), QStringLiteral("Eliminar descarga"), QStringLiteral("liberar"));
+        out << make(QStringLiteral("view-refresh"), QStringLiteral("Actualizar desde iCloud"), QStringLiteral("actualizar"));
         return out;
     }
 
