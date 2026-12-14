@@ -48,6 +48,13 @@ SECO=si ./instalar.sh   # opcional: solo dice lo que haría
 ./instalar.sh
 ```
 
+**En un equipo que comparte más gente** (o al que entras por ssh con la cuenta de otra persona):
+`SOLO_ESCRITORIO=si ./instalar.sh` hace que iCloud Drive se monte solo con la sesión de escritorio y se
+desmonte al cerrarla; entrar a la cuenta por ssh no lo monta. No lo uses si algo tuyo escribe en
+`~/iCloud Drive` sin sesión de escritorio (tareas de noche, un modo servidor): no estaría montado. La
+elección se recuerda al volver a correr el instalador; `SOLO_ESCRITORIO=no` la quita. Con la carpeta
+desmontada (en cualquier modo) es de solo lectura, para que nada se guarde ahí sin subirse.
+
 El instalador:
 
 1. comprueba los programas del paso 1 y la versión de rclone;
