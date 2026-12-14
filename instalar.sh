@@ -157,7 +157,10 @@ else
 fi
 
 paso "Carpetas"
-hacer mkdir -p "$MONTAJE" "$STATE/icloud-drive"
+hacer mkdir -p "$MONTAJE"
+# cerradas a otros usuarios: el registro y el estado muestran los nombres de los archivos de iCloud,
+# y en la carpeta de rclone va la sesión con Apple
+hacer install -d -m 700 "$STATE/icloud-drive" "$CONFIG/rclone"
 
 paso "Entrada «iCloud Drive» en la barra de Dolphin"
 if [[ "$SECO" == si ]]; then
